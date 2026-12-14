@@ -23,6 +23,25 @@ This tracks **Feature Implementation** consisting of multiple **Tasks**.
 
 ## Tasks
 
-<!-- Tasks populated from pr_info/steps/ by prepare_task_tracker -->
+### Step 1: ruff selects PLE/PLW; pylint W0603 owned by ruff — [step_1.md](./steps/step_1.md)
+
+- [ ] Implementation: ruff `select` PLE/PLW, pylint `W0603` disabled, noqa reasons in `agent.py` and `ssl_setup.py`
+- [ ] Quality checks — fix all issues
+- [ ] Commit message prepared
+
+### Step 2: CI runs pylint on every push with `--jobs 0` — [step_2.md](./steps/step_2.md)
+
+- [ ] Implementation: `ci.yml` header lines, move pylint entry to `push-checks`, architecture doc row
+- [ ] Quality checks — fix all issues
+- [ ] Commit message prepared
+
+### Step 3: Rules text — pylint in CI only, ruff in local checks — [step_3.md](./steps/step_3.md)
+
+- [ ] Implementation: CLAUDE.md check list and Pylint paragraph, `python.md` copied from mcp_coder, rebase skill lines
+- [ ] Quality checks — fix all issues
+- [ ] Commit message prepared
 
 ## Pull Request
+
+- [ ] PR review: review all changes against the summary and steps
+- [ ] PR summary prepared
