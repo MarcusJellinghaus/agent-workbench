@@ -16,7 +16,7 @@ allowed-tools:
   - "Bash(git push --force-with-lease *)"
   - mcp__mcp-tools-py__run_format_code
   - mcp__mcp-workspace__get_base_branch
-  - mcp__mcp-tools-py__run_pylint_check
+  - mcp__mcp-tools-py__run_ruff_check
   - mcp__mcp-tools-py__run_pytest_check
   - mcp__mcp-tools-py__run_mypy_check
   - mcp__mcp-workspace__read_file
@@ -72,7 +72,7 @@ If the base branch is not `main` or `master`, ask the user to confirm before pro
    - Verify no conflict markers remain
    - `git add <file>`
    - `git rebase --continue`
-5. Run code checks: `mcp__mcp-tools-py__run_pytest_check`, `mcp__mcp-tools-py__run_pylint_check`, `mcp__mcp-tools-py__run_mypy_check`
+5. Run code checks: `mcp__mcp-tools-py__run_pytest_check`, `mcp__mcp-tools-py__run_ruff_check`, `mcp__mcp-tools-py__run_mypy_check`
 6. Fix any issues from merge
 7. Report summary
 8. Repeat the Branch Moved Check against the same `PRE_SHA`. If it stops: do not push, and print `git reset --hard <PRE_SHA>` for the human to run.
