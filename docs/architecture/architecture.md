@@ -266,7 +266,7 @@ batches, further tool packages (e.g. Python in a sandbox).
 |---|---|---|
 | Lint / format | ruff (`ruff check`, `ruff format`) | CI push |
 | Types | mypy `--strict` | CI push |
-| Static errors | pylint | CI PR |
+| Static errors | pylint | CI push |
 | Tests | pytest (+ xdist, coverage) | CI push and PR |
 | Layering | import-linter, tach | CI push / PR |
 | Dead code | vulture | CI push |
