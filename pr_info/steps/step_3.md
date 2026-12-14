@@ -39,9 +39,11 @@ Leave the existing "**Ruff:**" line and the "Run pylint" row of the tool table a
 
 ### 2. `.claude/knowledge_base/python.md` (decision 2)
 
-Replace the whole file with mcp_coder's `main` version:
-`copy_reference_files(reference_name="mcp_coder", files=[{source: ".claude/knowledge_base/python.md", destination: ".claude/knowledge_base/python.md"}], overwrite=True)`.
-If the copy is refused or fails: write one line to `pr_info/.blocked.txt` and stop.
+Replace the whole file with mcp_coder's `main` version, using the granted tools
+(`copy_reference_files` is not granted in this repo):
+1. `read_reference_file(reference_name="mcp_coder", file_path=".claude/knowledge_base/python.md")`
+2. `save_file(".claude/knowledge_base/python.md", <the content read in 1, unchanged>)`
+If the read fails: write one line to `pr_info/.blocked.txt` and stop.
 No local edits to the copied text.
 
 ### 3. `.claude/skills/rebase/SKILL.md` (decision 9)
@@ -62,7 +64,7 @@ Nothing else in the skill changes.
 
 ```
 edit CLAUDE.md check list + insert Pylint paragraph
-copy python.md from mcp_coder (overwrite)
+copy python.md from mcp_coder (read_reference_file + save_file)
 edit the two rebase skill lines
 run the project's checks, commit
 ```
