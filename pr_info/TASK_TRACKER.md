@@ -25,9 +25,9 @@ This tracks **Feature Implementation** consisting of multiple **Tasks**.
 
 ### Step 1: ruff selects PLE/PLW; pylint W0603 owned by ruff — [step_1.md](./steps/step_1.md)
 
-- [ ] Implementation: ruff `select` PLE/PLW, pylint `W0603` disabled, noqa reasons in `agent.py` and `ssl_setup.py`
-- [ ] Quality checks — fix all issues
-- [ ] Commit message prepared
+- [x] Implementation: ruff `select` PLE/PLW, pylint `W0603` disabled, noqa reasons in `agent.py` and `ssl_setup.py`
+- [x] Quality checks — fix all issues
+- [x] Commit message prepared
 
 ### Step 2: CI runs pylint on every push with `--jobs 0` — [step_2.md](./steps/step_2.md)
 

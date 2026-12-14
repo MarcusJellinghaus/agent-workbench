@@ -280,7 +280,7 @@ async def get_runtime() -> Runtime:
         toolset that cannot be built or, with ``[tools]``, an invalid
         ``[permissions]`` config raises ``ValueError``.
     """
-    global _runtime  # pylint: disable=global-statement
+    global _runtime  # noqa: PLW0603  # module-level state, reset by tests
     # Opening the checkpointer awaits: without the lock, concurrent first calls
     # would each build a runtime.
     async with _runtime_lock:
@@ -295,7 +295,7 @@ async def close_runtime() -> None:
     No-op without a runtime. The toolsets are closed even if closing the
     connection raises.
     """
-    global _runtime  # pylint: disable=global-statement
+    global _runtime
     async with _runtime_lock:
         if _runtime is None:
             return
