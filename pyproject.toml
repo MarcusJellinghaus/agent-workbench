@@ -26,6 +26,8 @@ dependencies = [
     "aiosqlite>=0.22.1",   # session checkpointer connection (apps)
     "sqlalchemy[asyncio]>=2.1.8",   # Chainlit SQLAlchemyDataLayer; [asyncio] brings greenlet
     "aiohttp>=3.14.5",   # >=3.14.4: GHSA-2g87-pp6c-29x5; imported by Chainlit's sql_alchemy module
+    # <1.46: 1.46.0 removed LogExporter, which traceloop-sdk (chainlit -> literalai) imports
+    "opentelemetry-sdk<1.46",
 ]
 
 [project.optional-dependencies]
@@ -299,8 +301,10 @@ DEP003 = [
 # DEP002: aiohttp is imported only by Chainlit's sql_alchemy module, which Chainlit
 # does not install it for. mcp-tools-sql / mcp-workspace: toolset provider plugins
 # (extras sql / sql-mssql / workspace), loaded through entry points, never imported.
+# opentelemetry-sdk: version cap only, for traceloop-sdk under Chainlit.
 DEP002 = [
     "aiohttp",
+    "opentelemetry-sdk",
     "mcp-tools-sql",
     "mcp-workspace",
 ]
