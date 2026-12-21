@@ -60,8 +60,8 @@ ignore_imports =
     agent_workbench.adapters.** -> truststore
 
 # The copied model layer and the flat copies import no other agent_workbench module and never langgraph.
-# import-linter skips a source/forbidden pair where one contains the other, so agent_workbench.* alone
-# does not cover modules inside adapters: agent_workbench.adapters.* is forbidden as well.
+# import-linter < 2.18 skips a source/forbidden pair where one contains the other, so agent_workbench.*
+# alone does not cover modules inside adapters: agent_workbench.adapters.* is forbidden as well.
 [importlinter:contract:langchain_model_layer]
 name = LangChain Model Layer Self-Contained
 type = forbidden
@@ -93,6 +93,20 @@ ignore_imports =
     agent_workbench.adapters.langchain._usage -> agent_workbench.adapters.llm_types
     agent_workbench.adapters.langchain._provider_checks -> agent_workbench.adapters.config_hints
     agent_workbench.adapters.langchain._provider_checks -> agent_workbench.adapters.redaction
+    # The layer's modules import each other. import-linter >= 2.18 counts such an import as
+    # importing the forbidden ancestor packages (agent_workbench.adapters, ...langchain,
+    # matched by the wildcards above). Only modules a sibling imports are listed: an ignore
+    # that matches nothing fails.
+    agent_workbench.adapters.langchain.* -> agent_workbench.adapters.langchain.anthropic_backend
+    agent_workbench.adapters.langchain.* -> agent_workbench.adapters.langchain.gemini_backend
+    agent_workbench.adapters.langchain.* -> agent_workbench.adapters.langchain.ollama_backend
+    agent_workbench.adapters.langchain.* -> agent_workbench.adapters.langchain.openai_backend
+    agent_workbench.adapters.langchain.* -> agent_workbench.adapters.langchain._models
+    agent_workbench.adapters.langchain.* -> agent_workbench.adapters.langchain._setup
+    agent_workbench.adapters.langchain.* -> agent_workbench.adapters.langchain._http
+    agent_workbench.adapters.langchain.* -> agent_workbench.adapters.langchain._exceptions
+    agent_workbench.adapters.langchain.* -> agent_workbench.adapters.langchain._config_diagnostics
+    agent_workbench.adapters.langchain.* -> agent_workbench.adapters.langchain._product
 
 [importlinter:contract:langchain_model_layer_ancestors]
 name = LangChain Model Layer No Ancestor Imports
