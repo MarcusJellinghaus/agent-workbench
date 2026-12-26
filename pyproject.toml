@@ -27,7 +27,7 @@ dependencies = [
     "sqlalchemy[asyncio]>=2.1.8",   # Chainlit SQLAlchemyDataLayer; [asyncio] brings greenlet
     "aiohttp>=3.14.5",   # >=3.14.4: GHSA-2g87-pp6c-29x5; imported by Chainlit's sql_alchemy module
     # <1.46: 1.46.0 removed LogExporter, which traceloop-sdk (chainlit -> literalai) imports
-    "opentelemetry-sdk<1.46",
+    "opentelemetry-sdk<1.47",
 ]
 
 [project.optional-dependencies]
